@@ -1,0 +1,16 @@
+[package]
+name = "yw4-patcher"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+nsp-patch = "0.1"
+yw4-patch = { path = "../yw4" }

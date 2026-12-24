@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request stops the run it replaces.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # Faster to compile, and a smaller cache.
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the libraries of the window
+        run: sudo apt-get update -q && sudo apt-get install -qy libwebkit2gtk-4.1-dev
+      # Only main writes the cache; pull requests read it.
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo fmt --all --check
+      # The program contains the built interface, so that comes first.
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+
+  # The programs to try out, under "Artifacts" of the run.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: npm ci
+      - run: npx tauri build --no-bundle -- --locked
+      - run: scripts/check-standalone.sh target/release/yw4-patcher.exe
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: yw4-patcher-windows
+          path: target/release/yw4-patcher.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the window and the AppImage need
+        run: sudo apt-get update -q && sudo apt-get install -qy libwebkit2gtk-4.1-dev xdg-utils xvfb
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: npm ci
+      - run: npx tauri build --bundles appimage -- --locked
+      - run: mv target/release/bundle/appimage/*.AppImage yw4-patcher.AppImage
+      - run: xvfb-run -a scripts/check-starts.sh ./yw4-patcher.AppImage
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: yw4-patcher-linux
+          path: yw4-patcher.AppImage
+          if-no-files-found: error
+          retention-days: 14

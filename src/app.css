@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: false;
+}
+/* colours of the game's menus: indigo and lavender */
+@plugin 'daisyui/theme' {
+  name: 'yw4';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fcf8fc;
+  --color-base-200: #ede3fa;
+  --color-base-300: #d5c4fb;
+  --color-base-content: #241478;
+  --color-primary: #d5c4fb;
+  --color-primary-content: #241478;
+  --color-secondary: #8d80c0;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6040ff;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2c1d7c;
+  --color-neutral-content: #ffffff;
+  --color-info: #3aa5ea;
+  --color-info-content: #10204a;
+  --color-success: #2c1d7c;
+  --color-success-content: #ffffff;
+  --color-warning: #ffc21a;
+  --color-warning-content: #2a2360;
+  --color-error: #d3103f;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.6rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* the free typeface closest to the game's Rodin */
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  font-weight: 700;
+  src: url('./fonts/m-plus-rounded-1c-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0-2025, U+2027-FFFF; /* its … sits at mid-height */
+}
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  font-weight: 900;
+  src: url('./fonts/m-plus-rounded-1c-latin-900-normal.woff2') format('woff2');
+  unicode-range: U+0-2025, U+2027-FFFF; /* its … sits at mid-height */
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  font-weight: 700;
+  user-select: none;
+  cursor: default;
+}
+#app {
+  height: 100%;
+}
+h1,
+h2 {
+  font-weight: 900;
+}
+
+.btn {
+  height: 44px;
+  min-width: 9rem;
+  border: 0;
+  border-radius: 999px;
+  background: #e4d9f7;
+  box-shadow: none;
+  color: #241478;
+  font-size: 1rem;
+  font-weight: 900;
+}
+.btn-sm {
+  height: 38px;
+  min-width: 7.5rem;
+  font-size: 0.9375rem;
+}
+.btn-go {
+  background: #2c1d7c;
+  color: #fff;
+}
+.btn:not(:disabled):hover {
+  background: #d5c4fb;
+}
+.btn-go:not(:disabled):hover {
+  background: #4a35b5;
+}
+.btn:focus-visible {
+  outline: 3px solid #8f78ff;
+  outline-offset: 2px;
+}
+.btn:disabled {
+  background: #ece8f2;
+  color: #8a82a3;
+}
+
+/* the chosen file; dashed where files can be dropped */
+.file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 190px;
+  padding: 1rem 1.5rem;
+  border: 2px solid #d5c4fb;
+  border-radius: 1.25rem;
+  background: #fff;
+}
+.file.drop {
+  border-style: dashed;
+  border-color: #b9a4ea;
+}
+.file.dropping {
+  border-color: #2c1d7c;
+  background: #ede3fa;
+}
+.file.wrong {
+  border-color: #d3103f;
+}
+
+/* step badges: outlined, filled for the current step, checked when finished */
+.badge-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #c9b9ea;
+  border-radius: 50%;
+  background: #fcf8fc;
+  color: #6f6596;
+  font-size: 1.0625rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.badge-step svg {
+  width: 20px;
+}
+.badge-step.done {
+  border-color: #d5c4fb;
+  background: #d5c4fb;
+  color: #2c1d7c;
+}
+.badge-step.ready {
+  border-color: #2c1d7c;
+  color: #2c1d7c;
+}
+.badge-step.current {
+  border-color: #2c1d7c;
+  background: #2c1d7c;
+  color: #fff;
+}
+.badge-step.wrong {
+  border-color: #d3103f;
+  background: #d3103f;
+  color: #fff;
+}
+
+.steps-line {
+  display: flex;
+}
+.steps-line li {
+  position: relative;
+  flex: 1;
+}
+/* the line from the step before */
+.steps-line li + li::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: calc(50% + 23px);
+  width: calc(100% - 46px);
+  height: 2px;
+  background: #d5c4fb;
+}
+.steps-line li.reached::before {
+  background: #2c1d7c;
+}
+.steps-line button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-inline: auto;
+}
+.steps-line button:not(:disabled) {
+  cursor: pointer;
+}
+.steps-line button:not(:disabled):hover .badge-step:is(.done, .ready) {
+  background: #bfa8f3;
+}
+.steps-line button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #8f78ff;
+  outline-offset: 3px;
+}
+
+/* progress: a groove with the colours of the YP bar, and a will-o'-wisp at its tip */
+.gauge {
+  position: relative;
+  height: 1.25rem;
+  border: 3px solid #8d80c0;
+  border-radius: 999px;
+  background: #140a4c;
+}
+.gauge > div {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a04bff, #2ea8ff 60%, #35f5c0);
+  background-size: var(--full, 100%) 100%;
+  transition: width 0.3s linear;
+}
+.flame {
+  position: absolute;
+  right: -44px;
+  bottom: -15px;
+  width: 88px;
+  height: 88px;
+  background: url('./img/flame.png') 0 0 / 2112px 88px;
+  animation: burn 1.2s steps(24) infinite;
+}
+/* reading: the wisp burns at the start of the groove, its light spreading ahead */
+.gauge > div.waiting {
+  width: 0;
+}
+.gauge > div.waiting::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 220px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a04bff, transparent);
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes burn {
+  to { background-position-x: -2112px; }
+}
+@keyframes breathe {
+  from { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge *,
+  .gauge *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
