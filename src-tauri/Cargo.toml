@@ -12,5 +12,5 @@ serde = { version = "1", features = ["derive"] }
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
-nsp-patch = "0.1"
+nsp-patch = "0.2"
 yw4-patch = { path = "../yw4" }

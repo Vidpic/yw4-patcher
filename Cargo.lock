@@ -1990,9 +1990,9 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
 name = "nsp-patch"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cdd2e9a1694990e20f01917c195e135abfe233be18df2032ab994766c1e60cb5"
+checksum = "2b16647385a4ed9167eedd700642df735daf5b4ecc4f0581dd3e63170a8f39ea"
 dependencies = [
  "aes",
  "ctr",

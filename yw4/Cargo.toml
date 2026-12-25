@@ -5,4 +5,4 @@ edition = "2024"
 publish = false
 
 [dependencies]
-nsp-patch = "0.1"
+nsp-patch = "0.2"

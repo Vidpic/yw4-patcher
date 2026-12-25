@@ -7,7 +7,7 @@ Du brauchst:
 - dein originales Update 2.2.0 als NSP-Datei
 - die `prod.keys` deiner Konsole
 - die Patch-Datei (`.yw4patch`)
-- etwa 4 GB freien Platz
+- etwa 4,5 GB freien Platz
 
 So geht es:
 

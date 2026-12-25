@@ -30,6 +30,7 @@ pub fn german(e: Error) -> String {
         WrongKeys => "Die NSP-Datei lässt sich nicht entschlüsseln. Passt die prod.keys?".into(),
         NotPatch(p) => format!("{} ist keine Patch-Datei.", p.display()),
         PatchDamaged => "Die Patch-Datei ist beschädigt. Bitte neu herunterladen.".into(),
+        PatchTooNew => "Diese Patch-Datei braucht eine neuere Version des Patchers.".into(),
         WrongUpdate { game, update } => format!("Das ist nicht das originale Update {update} von {game}."),
         UpdateModified => "Die Update-Datei ist beschädigt oder verändert. Bitte neu dumpen.".into(),
         WrongBuild => "Das Programm im Update passt nicht zum Patch.".into(),
