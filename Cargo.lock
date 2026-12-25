@@ -4412,14 +4412,14 @@ dependencies = [
 
 [[package]]
 name = "yw4-patch"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "nsp-patch",
 ]
 
 [[package]]
 name = "yw4-patcher"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "nsp-patch",
  "serde",
